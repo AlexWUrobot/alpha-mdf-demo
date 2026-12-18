@@ -1,0 +1,94 @@
+{
+  "mae": {
+    "camera encoder only (per frame)": {
+      "joint_deg": 7.489008903503418,
+      "ee_cm": 13.323142051696777
+    },
+    "joint encoder only (per frame)": {
+      "joint_deg": 7.540528774261475,
+      "ee_cm": 25.923994064331055
+    },
+    "dead reckoning (process model only)": {
+      "joint_deg": 38.03330612182617,
+      "ee_cm": 133.47268676757812
+    },
+    "α-MDF, camera only": {
+      "joint_deg": 3.2945141792297363,
+      "ee_cm": 7.860654830932617
+    },
+    "α-MDF, joints only": {
+      "joint_deg": 15.739020347595215,
+      "ee_cm": 48.25800704956055
+    },
+    "fixed-gain filter (camera + joints)": {
+      "joint_deg": 3.788494825363159,
+      "ee_cm": 10.217416763305664
+    },
+    "α-MDF (camera + joints)": {
+      "joint_deg": 2.8342466354370117,
+      "ee_cm": 7.2035112380981445
+    }
+  },
+  "ee_cm_by_condition": {
+    "both clean": {
+      "camera encoder only (per frame)": 4.535736083984375,
+      "joint encoder only (per frame)": 8.776936531066895,
+      "fixed-gain filter (camera + joints)": 4.246718883514404,
+      "α-MDF (camera + joints)": 5.150595188140869
+    },
+    "camera occluded": {
+      "camera encoder only (per frame)": 44.780452728271484,
+      "joint encoder only (per frame)": 8.638188362121582,
+      "fixed-gain filter (camera + joints)": 18.868728637695312,
+      "α-MDF (camera + joints)": 13.414255142211914
+    },
+    "joint fault": {
+      "camera encoder only (per frame)": 4.101248264312744,
+      "joint encoder only (per frame)": 94.8890380859375,
+      "fixed-gain filter (camera + joints)": 18.437345504760742,
+      "α-MDF (camera + joints)": 5.953573226928711
+    }
+  },
+  "attention_by_condition": {
+    "both clean": {
+      "prediction": 0.3839796185493469,
+      "camera": 0.57052081823349,
+      "joints": 0.04549957439303398
+    },
+    "camera occluded": {
+      "prediction": 0.481402188539505,
+      "camera": 0.4540631175041199,
+      "joints": 0.06453470885753632
+    },
+    "joint fault": {
+      "prediction": 0.38589373230934143,
+      "camera": 0.5671530365943909,
+      "joints": 0.04695324972271919
+    }
+  },
+  "missing_modality_ee_cm": {
+    "camera removed (t=60-110)": {
+      "α-MDF": 34.06871795654297,
+      "fixed gain": 17.445697784423828,
+      "α-MDF, nothing removed": 8.06175422668457
+    },
+    "joints removed (t=130-180)": {
+      "α-MDF": 7.884694576263428,
+      "fixed gain": 11.913509368896484,
+      "α-MDF, nothing removed": 7.269679069519043
+    }
+  },
+  "config": {
+    "steps": 3000,
+    "unroll": 6,
+    "win_noise": 0.4,
+    "align": 1.0,
+    "train_only": null,
+    "ensemble": 16,
+    "train_seqs": 200,
+    "test_seqs": 30,
+    "threads": 6,
+    "retrain": false,
+    "out": "results"
+  }
+}
